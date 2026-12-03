@@ -1,0 +1,112 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Meta {
+  k String @id @map("_id")
+  v BigInt @default(0)
+}
+
+model User {
+  id           String   @id @map("_id")
+  email        String   @unique
+  role         String
+  status       String   @default("Active")
+  passwordHash String
+  mustChange   Int      @default(0)
+  data         String   @default("{}")
+  seq          BigInt   @default(0)
+  createdAt    DateTime @default(now())
+
+  @@index([role])
+}
+
+model Record {
+  /// Mongo `_id` — format `${collection}::${id}` (compound ids unsupported on Mongo)
+  pk         String   @id @map("_id")
+  collection String
+  id         String
+  data       String   @default("{}")
+  seq        BigInt   @default(0)
+  deleted    Int      @default(0)
+  assignedId String?
+  partnerId  String?
+  phone10    String?
+  wa10       String?
+  updatedAt  DateTime @updatedAt
+
+  @@unique([collection, id])
+  @@index([collection, seq])
+  @@index([collection, phone10])
+  @@index([collection, wa10])
+  @@index([collection, assignedId])
+  @@index([collection, partnerId])
+}
+
+model File {
+  id           String   @id @map("_id")
+  leadId       String
+  docType      String?
+  originalName String
+  mime         String
+  size         Int
+  path         String
+  uploadedBy   String?
+  createdAt    DateTime @default(now())
+
+  @@index([leadId])
+}
+
+model EventLog {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  provider   String
+  externalId String?
+  status     String
+  summary    String?
+  payload    String?
+  createdAt  DateTime @default(now())
+
+  @@unique([provider, externalId])
+  @@index([createdAt])
+}
+
+model WaMessage {
+  id        String   @id @map("_id")
+  phone     String   @default("")
+  chatKey   String
+  fromMe    Int      @default(0)
+  text      String   @default("")
+  kind      String   @default("text")
+  fileName  String?
+  ts        BigInt
+  status    String   @default("pending")
+  pushName  String?
+  by        String?
+  crm       Int      @default(0)
+  edited    Int      @default(0)
+  deleted   Int      @default(0)
+  seq       BigInt   @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([chatKey])
+  @@index([ts])
+}
+
+model WaChat {
+  chatKey  String @id @map("_id")
+  phone    String @default("")
+  name     String @default("")
+  lastTs   BigInt @default(0)
+  lastText String @default("")
+}
+
+model WaStoreMeta {
+  k  String @id @map("_id")
+  vv Int    @default(0)
+}

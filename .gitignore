@@ -1,0 +1,78 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# local databases, deploy artifacts, backups, SSH keys
+*.db
+*.sqlite
+*.sqlite3
+*.tar
+*.tgz
+vidyamarg-backup/
+vidyamarg-backup-*.zip
+aws/*.pem
+data/wa_conn_state.json
+data/uploads/
+.zscripts/*.pid
+scripts/*.db
+scripts/sqlite-export.json
+scripts/tmp-*.json
+scripts/tmp-*.csv
+scripts/meta_sheet_config.json
+scripts/__pycache__/
+prisma/db/
+tool-results/
+wordpress_landingpage/backup/
+
+# vercel
+.vercel
+
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+local-*
+.claude
+.z-ai-config
+*.log
+dev.log
+dev.out.log
+test
+prompt
+
+server.log
+# Skills directory
+/skills/
